@@ -1,0 +1,19 @@
+# Secrets & local environments (NEVER commit)
+.env
+.env.*
+!.env.example
+
+# Python virtualenvs & caches
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Local SQLite databases & uploads
+*.db
+*.sqlite
+*.sqlite3
+uploads/*
+!uploads/.gitkeep

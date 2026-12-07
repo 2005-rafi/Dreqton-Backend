@@ -1,0 +1,19 @@
+name: Render Keep-Alive Cron
+
+on:
+  schedule:
+    # Ping every 10 minutes to keep Render free-tier instance warm for anytime demos
+    - cron: '*/10 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping-render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping Render Health & Keep-Alive Endpoints
+        env:
+          TARGET_URL: ${{ vars.RENDER_HEALTH_URL || 'https://dreqton-backend.onrender.com/health' }}
+        run: |
+          echo "Pinging $TARGET_URL ..."
+          curl -fsSL --retry 3 --retry-delay 5 --max-time 30 "$TARGET_URL" || true
+          echo ""
